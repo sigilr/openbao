@@ -90,7 +90,6 @@ func (b *BaseCommand) PredictVaultAvailableMounts() complete.Predictor {
 		"kv-v2",
 		"pki",
 		"plugin",
-		"rabbitmq",
 		"ssh",
 		"totp",
 		"transit",
