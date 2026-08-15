@@ -362,6 +362,7 @@ const sidebars: SidebarsConfig = {
                         "secrets/databases/index",
                         "secrets/databases/cassandra",
                         "secrets/databases/custom",
+                        "secrets/databases/elasticsearch",
                         "secrets/databases/influxdb",
                         "secrets/databases/mongodb",
                         "secrets/databases/mssql",
@@ -542,6 +543,7 @@ const sidebars: SidebarsConfig = {
                     Databases: [
                         "api/secret/databases/index",
                         "api/secret/databases/cassandra",
+                        "api/secret/databases/elasticsearch",
                         "api/secret/databases/influxdb",
                         "api/secret/databases/mongodb",
                         "api/secret/databases/mssql",
