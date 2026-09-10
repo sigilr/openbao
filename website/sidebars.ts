@@ -379,6 +379,7 @@ const sidebars: SidebarsConfig = {
                         "secrets/databases/rabbitmq",
                         "secrets/databases/solr",
                         "secrets/databases/valkey",
+                        "secrets/databases/weaviate",
                     ],
                     Identity: [
                         "secrets/identity/index",
@@ -568,6 +569,7 @@ const sidebars: SidebarsConfig = {
                         "api/secret/databases/rabbitmq",
                         "api/secret/databases/solr",
                         "api/secret/databases/valkey",
+                        "api/secret/databases/weaviate",
                     ],
                     Identity: [
                         "api/secret/identity/index",
