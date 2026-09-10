@@ -372,6 +372,7 @@ const sidebars: SidebarsConfig = {
                         "secrets/databases/oracle",
                         "secrets/databases/postgresql",
                         "secrets/databases/rabbitmq",
+                        "secrets/databases/solr",
                         "secrets/databases/valkey",
                     ],
                     Identity: [
@@ -555,6 +556,7 @@ const sidebars: SidebarsConfig = {
                         "api/secret/databases/oracle",
                         "api/secret/databases/postgresql",
                         "api/secret/databases/rabbitmq",
+                        "api/secret/databases/solr",
                         "api/secret/databases/valkey",
                     ],
                     Identity: [

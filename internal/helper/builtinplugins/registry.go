@@ -25,6 +25,7 @@ import (
 	dbPostgres "github.com/openbao/openbao/v2/internal/builtin/database/postgresql"
 	dbRabbitmq "github.com/openbao/openbao/v2/internal/builtin/database/rabbitmq"
 	dbRemote "github.com/openbao/openbao/v2/internal/builtin/database/remote-db-plugin"
+	dbSolr "github.com/openbao/openbao/v2/internal/builtin/database/solr"
 	dbValkey "github.com/openbao/openbao/v2/internal/builtin/database/valkey"
 	logicalKube "github.com/openbao/openbao/v2/internal/builtin/logical/kubernetes"
 	logicalKv "github.com/openbao/openbao/v2/internal/builtin/logical/kv"
@@ -90,6 +91,7 @@ func newRegistry() *registry {
 			"postgresql-database-plugin":    {Factory: dbPostgres.New},
 			"rabbitmq-database-plugin":      {Factory: dbRabbitmq.New},
 			"redis-database-plugin":         {Factory: dbValkey.New},
+			"solr-database-plugin":          {Factory: dbSolr.New},
 			"valkey-database-plugin":        {Factory: dbValkey.New},
 			"remote-cassandra-plugin":       {Factory: dbRemote.New("cassandra-database-plugin")},
 			"remote-elasticsearch-plugin":   {Factory: dbRemote.New("elasticsearch-database-plugin")},
@@ -103,6 +105,7 @@ func newRegistry() *registry {
 			"remote-postgres-plugin":        {Factory: dbRemote.New("postgresql-database-plugin")},
 			"remote-rabbitmq-plugin":        {Factory: dbRemote.New("rabbitmq-database-plugin")},
 			"remote-redis-plugin":           {Factory: dbRemote.New("redis-database-plugin")},
+			"remote-solr-plugin":            {Factory: dbRemote.New("solr-database-plugin")},
 			"remote-valkey-plugin":          {Factory: dbRemote.New("valkey-database-plugin")},
 		},
 		logicalBackends: map[string]logicalBackend{
