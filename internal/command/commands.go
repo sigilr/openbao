@@ -37,6 +37,7 @@ import (
 	logicalKv "github.com/openbao/openbao/v2/internal/builtin/logical/kv"
 
 	physInmem "github.com/openbao/openbao/v2/internal/physical/inmem"
+	physMySQL "github.com/openbao/openbao/v2/internal/physical/mysql"
 	physPebble "github.com/openbao/openbao/v2/internal/physical/pebbledb"
 	physPostgresql "github.com/openbao/openbao/v2/internal/physical/postgresql"
 	physRaft "github.com/openbao/openbao/v2/internal/physical/raft"
@@ -150,6 +151,7 @@ var (
 		"raft":       physRaft.NewRaftBackend,
 		"postgresql": physPostgresql.NewPostgreSQLBackend,
 		"pebbledb":   physPebble.NewBackend,
+		"mysql":      physMySQL.NewMySQLBackend,
 	}
 
 	serviceRegistrations = map[string]sr.Factory{
