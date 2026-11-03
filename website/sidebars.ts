@@ -156,6 +156,7 @@ const sidebars: SidebarsConfig = {
                         "configuration/storage/postgresql",
                         "configuration/storage/pebbledb",
                         "configuration/storage/mysql",
+                        "configuration/storage/cassandra",
                     ],
                 },
                 "configuration/plugins",
