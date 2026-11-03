@@ -36,6 +36,7 @@ import (
 	logicalDb "github.com/openbao/openbao/v2/internal/builtin/logical/database"
 	logicalKv "github.com/openbao/openbao/v2/internal/builtin/logical/kv"
 
+	physCassandra "github.com/openbao/openbao/v2/internal/physical/cassandra"
 	physInmem "github.com/openbao/openbao/v2/internal/physical/inmem"
 	physMySQL "github.com/openbao/openbao/v2/internal/physical/mysql"
 	physPebble "github.com/openbao/openbao/v2/internal/physical/pebbledb"
@@ -152,6 +153,7 @@ var (
 		"postgresql": physPostgresql.NewPostgreSQLBackend,
 		"pebbledb":   physPebble.NewBackend,
 		"mysql":      physMySQL.NewMySQLBackend,
+		"cassandra":  physCassandra.NewCassandraBackend,
 	}
 
 	serviceRegistrations = map[string]sr.Factory{
