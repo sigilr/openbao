@@ -155,6 +155,7 @@ const sidebars: SidebarsConfig = {
                         "configuration/storage/raft",
                         "configuration/storage/postgresql",
                         "configuration/storage/pebbledb",
+                        "configuration/storage/mysql",
                     ],
                 },
                 "configuration/plugins",
