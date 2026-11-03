@@ -40,6 +40,7 @@ import (
 	physCouchDB "github.com/openbao/openbao/v2/internal/physical/couchdb"
 	physEtcd "github.com/openbao/openbao/v2/internal/physical/etcd"
 	physInmem "github.com/openbao/openbao/v2/internal/physical/inmem"
+	physMSSQL "github.com/openbao/openbao/v2/internal/physical/mssql"
 	physMySQL "github.com/openbao/openbao/v2/internal/physical/mysql"
 	physPebble "github.com/openbao/openbao/v2/internal/physical/pebbledb"
 	physPostgresql "github.com/openbao/openbao/v2/internal/physical/postgresql"
@@ -160,6 +161,7 @@ var (
 		"etcd":       physEtcd.NewEtcdBackend,
 		"zookeeper":  physZooKeeper.NewZooKeeperBackend,
 		"couchdb":    physCouchDB.NewCouchDBBackend,
+		"mssql":      physMSSQL.NewMSSQLBackend,
 	}
 
 	serviceRegistrations = map[string]sr.Factory{
