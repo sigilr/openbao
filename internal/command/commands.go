@@ -38,6 +38,7 @@ import (
 
 	physCassandra "github.com/openbao/openbao/v2/internal/physical/cassandra"
 	physCouchDB "github.com/openbao/openbao/v2/internal/physical/couchdb"
+	physDynamoDB "github.com/openbao/openbao/v2/internal/physical/dynamodb"
 	physEtcd "github.com/openbao/openbao/v2/internal/physical/etcd"
 	physInmem "github.com/openbao/openbao/v2/internal/physical/inmem"
 	physMSSQL "github.com/openbao/openbao/v2/internal/physical/mssql"
@@ -162,6 +163,7 @@ var (
 		"zookeeper":  physZooKeeper.NewZooKeeperBackend,
 		"couchdb":    physCouchDB.NewCouchDBBackend,
 		"mssql":      physMSSQL.NewMSSQLBackend,
+		"dynamodb":   physDynamoDB.NewDynamoDBBackend,
 	}
 
 	serviceRegistrations = map[string]sr.Factory{
