@@ -162,6 +162,7 @@ const sidebars: SidebarsConfig = {
                         "configuration/storage/couchdb",
                         "configuration/storage/mssql",
                         "configuration/storage/dynamodb",
+                        "configuration/storage/s3",
                     ],
                 },
                 "configuration/plugins",
