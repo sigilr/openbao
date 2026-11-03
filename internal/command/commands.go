@@ -47,6 +47,7 @@ import (
 	physInmem "github.com/openbao/openbao/v2/internal/physical/inmem"
 	physMSSQL "github.com/openbao/openbao/v2/internal/physical/mssql"
 	physMySQL "github.com/openbao/openbao/v2/internal/physical/mysql"
+	physOCI "github.com/openbao/openbao/v2/internal/physical/oci"
 	physPebble "github.com/openbao/openbao/v2/internal/physical/pebbledb"
 	physPostgresql "github.com/openbao/openbao/v2/internal/physical/postgresql"
 	physRaft "github.com/openbao/openbao/v2/internal/physical/raft"
@@ -178,6 +179,7 @@ var (
 		"spanner":     physSpanner.NewBackend,
 		"aerospike":   physAerospike.NewAerospikeBackend,
 		"swift":       physSwift.NewSwiftBackend,
+		"oci":         physOCI.NewBackend,
 	}
 
 	serviceRegistrations = map[string]sr.Factory{
