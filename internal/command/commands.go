@@ -42,6 +42,7 @@ import (
 	physCouchDB "github.com/openbao/openbao/v2/internal/physical/couchdb"
 	physDynamoDB "github.com/openbao/openbao/v2/internal/physical/dynamodb"
 	physEtcd "github.com/openbao/openbao/v2/internal/physical/etcd"
+	physGCS "github.com/openbao/openbao/v2/internal/physical/gcs"
 	physInmem "github.com/openbao/openbao/v2/internal/physical/inmem"
 	physMSSQL "github.com/openbao/openbao/v2/internal/physical/mssql"
 	physMySQL "github.com/openbao/openbao/v2/internal/physical/mysql"
@@ -170,6 +171,7 @@ var (
 		"s3":          physS3.NewS3Backend,
 		"cockroachdb": physCockroachDB.NewCockroachDBBackend,
 		"azure":       physAzure.NewAzureBackend,
+		"gcs":         physGCS.NewBackend,
 	}
 
 	serviceRegistrations = map[string]sr.Factory{
