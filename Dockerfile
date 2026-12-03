@@ -22,6 +22,22 @@ ARG TARGETARCH
 ARG BIN_SRC=bin/${TARGETARCH}/bao
 COPY --chmod=555 ${BIN_SRC} /usr/bin/bao
 
+# Fetches the openbao-plugins binaries (auth, secrets and KMS/auto-unseal
+# plugins) listed in .release/docker/openbao-plugins/plugins.txt, so the
+# images can use them without registry or internet access at runtime. Every
+# archive is checked against the sha256 pinned in checksums.txt. Runs on the
+# build platform; it only downloads and unpacks, so no emulation is needed.
+#
+# /out/static holds the statically linked plugins plus plugins.hcl, which
+# registers them via declarative plugin configuration; /out/cgo holds the
+# glibc-linked ones (pkcs11) plus plugins-cgo.hcl. See fetch.sh.
+FROM --platform=$BUILDPLATFORM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS plugins
+ARG TARGETARCH
+ARG PLUGINS_SRC=.release/docker/openbao-plugins
+RUN apk add --no-cache curl
+COPY ${PLUGINS_SRC}/ /src/
+RUN sh /src/fetch.sh /src /out "$TARGETARCH"
+
 # This is {docker.io,quay.io,ghcr.io}/openbao/openbao.
 FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS default
 
@@ -50,6 +66,14 @@ RUN mkdir -p /openbao/logs && \
     mkdir -p /openbao/file && \
     mkdir -p /openbao/config && \
     chown -R openbao:openbao /openbao
+
+# Bundled openbao-plugins. The entrypoint loads /openbao/config, which picks up
+# plugins.hcl / plugins-cgo.hcl and registers them on startup. If you supply
+# your own config elsewhere, include those files (or equivalent stanzas).
+COPY --from=plugins /out/static/usr/lib/openbao/plugins/ /usr/lib/openbao/plugins/
+COPY --from=plugins /out/static/openbao/config/plugins.hcl /openbao/config/plugins.hcl
+COPY --from=plugins /out/cgo/usr/lib/openbao/plugins/ /usr/lib/openbao/plugins/
+COPY --from=plugins /out/cgo/openbao/config/plugins-cgo.hcl /openbao/config/plugins-cgo.hcl
 
 # 8200/tcp is the primary interface that applications use to interact with
 # OpenBao.
@@ -109,6 +133,12 @@ RUN mkdir -p /openbao/logs && \
     chgrp -R 0 $HOME && chmod -R g+rwX $HOME && \
     chgrp -R 0 /openbao && chmod -R g+rwX /openbao
 
+# Bundled openbao-plugins; see the default stage.
+COPY --from=plugins /out/static/usr/lib/openbao/plugins/ /usr/lib/openbao/plugins/
+COPY --from=plugins /out/static/openbao/config/plugins.hcl /openbao/config/plugins.hcl
+COPY --from=plugins /out/cgo/usr/lib/openbao/plugins/ /usr/lib/openbao/plugins/
+COPY --from=plugins /out/cgo/openbao/config/plugins-cgo.hcl /openbao/config/plugins-cgo.hcl
+
 # 8200/tcp is the primary interface that applications use to interact with
 # OpenBao.
 EXPOSE 8200
@@ -139,6 +169,13 @@ COPY LICENSE /licenses/mozilla.txt
 # Copy the binary stage.
 COPY --from=bin . /
 
+# Bundled openbao-plugins, statically linked ones only (no libc here, so the
+# glibc-linked pkcs11 plugin is left out). There is no entrypoint script to
+# load /openbao/config, so pass -config=/openbao/config/plugins.hcl alongside
+# your own configuration to register them.
+COPY --from=plugins /out/static/usr/lib/openbao/plugins/ /usr/lib/openbao/plugins/
+COPY --from=plugins /out/static/openbao/config/plugins.hcl /openbao/config/plugins.hcl
+
 # 8200/tcp is the primary interface that applications use to interact with
 # OpenBao.
 EXPOSE 8200
@@ -151,4 +188,4 @@ EXPOSE 50053
 # By default you'll get a single-node development server that stores everything
 # in RAM and bootstraps itself. Don't use this configuration for production.
 ENTRYPOINT ["/usr/bin/bao"]
-CMD ["server", "-dev", "-dev-no-store-token"]
+CMD ["server", "-dev", "-dev-no-store-token", "-config=/openbao/config/plugins.hcl"]
