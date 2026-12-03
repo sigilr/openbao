@@ -1,0 +1,47 @@
+# External plugins from https://github.com/openbao/openbao-plugins that are
+# baked into the container images so they work without registry access.
+#
+# Columns:
+#   id       openbao-plugins release prefix (<type>-<name>); assets are
+#            openbao-plugin-<id>_linux_<arch>.tar.gz under tag <id>-<version>.
+#   version  release version.
+#   type     catalog type for the generated `plugin "<type>" "<name>"` stanza
+#            (auth | secret | database | kms).
+#   name     catalog name. For kms plugins this is the name the `seal` stanza
+#            uses, so `seal "awskms" { ... }` keeps working on 2.7+ where the
+#            cloud seals are no longer compiled into bao.
+#   flags    optional: "cgo" marks a dynamically linked (glibc) plugin that
+#            is left out of the static distroless image.
+#
+# After editing, regenerate the pinned archive checksums with
+#   scripts/update-openbao-plugins.sh
+# (or `scripts/update-openbao-plugins.sh --latest` to bump every version).
+#
+# database-mongodb is intentionally absent: this distribution already ships a
+# builtin mongodb-database-plugin, which an external plugin of the same name
+# would shadow.
+
+# id                  version   type      name            flags
+auth-aws              v0.1.2    auth      aws
+auth-azure            v0.23.1   auth      azure
+auth-gcp              v0.22.1   auth      gcp
+auth-github           v0.0.2    auth      github
+auth-kerberos         v0.1.0    auth      kerberos
+auth-ldap             v0.2.0    auth      ldap
+auth-radius           v0.2.0    auth      radius
+secrets-aws           v0.3.3    secret    aws
+secrets-azure         v0.23.1   secret    azure
+secrets-consul        v0.1.2    secret    consul
+secrets-gcp           v0.23.2   secret    gcp
+secrets-gcpkms        v0.21.1   secret    gcpkms
+secrets-ldap          v0.1.1    secret    ldap
+secrets-nomad         v0.1.7    secret    nomad
+kms-alicloud          v0.1.2    kms       alicloudkms
+kms-aws               v0.1.1    kms       awskms
+kms-azure             v0.1.1    kms       azurekeyvault
+kms-gcp               v0.1.1    kms       gcpckms
+kms-oci               v0.1.1    kms       ocikms
+kms-ovhcloud          v0.0.2    kms       ovhcloud
+kms-pkcs11            v0.4.0    kms       pkcs11          cgo
+kms-securosys         v0.0.2    kms       securosys
+kms-tcloudpublic      v0.0.2    kms       tcloudpublic

@@ -81,6 +81,9 @@ dockers:
     extra_files:
       - ./LICENSE
       - ./.release/docker/docker-entrypoint.sh
+      - ./.release/docker/openbao-plugins/fetch.sh
+      - ./.release/docker/openbao-plugins/plugins.txt
+      - ./.release/docker/openbao-plugins/checksums.txt
       - ./CHANGELOG.md
   - id: sigilr-arm64
     use: buildx
@@ -110,6 +113,9 @@ dockers:
     extra_files:
       - ./LICENSE
       - ./.release/docker/docker-entrypoint.sh
+      - ./.release/docker/openbao-plugins/fetch.sh
+      - ./.release/docker/openbao-plugins/plugins.txt
+      - ./.release/docker/openbao-plugins/checksums.txt
       - ./CHANGELOG.md
 
 docker_manifests:
