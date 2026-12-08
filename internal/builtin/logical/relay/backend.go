@@ -41,7 +41,7 @@ import (
 // by every other builtin logical backend (helper/builtinplugins/registry.go
 // invokes it as `Factory`).
 func Factory(ctx context.Context, conf *logical.BackendConfig) (logical.Backend, error) {
-	b := &relayBackend{}
+	b := &relayBackend{storage: conf.StorageView}
 	// Reach this node's Core-backed relay view through the extended system
 	// view. It is how the seal path (Clean, below) and the HA forwarding paths
 	// learn leadership/seal state without importing vault internals. In unit
@@ -81,7 +81,8 @@ func Factory(ctx context.Context, conf *logical.BackendConfig) (logical.Backend,
 		InitializeFunc: func(ctx context.Context, req *logical.InitializationRequest) error {
 			return b.hydrateHubState(ctx, req.Storage)
 		},
-		Clean: b.cleanup,
+		Invalidate: b.invalidate,
+		Clean:      b.cleanup,
 	}
 	if err := b.Setup(ctx, conf); err != nil {
 		return nil, err
@@ -109,6 +110,8 @@ type relayBackend struct {
 	// node is this Core's HA view (leadership, seal state, cluster identity),
 	// or nil when the backend is mounted without a full Core (unit tests).
 	node relayfwd.Node
+	// storage is used by invalidate to reload the CA.
+	storage logical.Storage
 	// caMu serializes ca/init, ca/rotate, and ca/update-endpoint against each
 	// other. Without it two concurrent ca/init calls both pass the
 	// "existing==nil" check, both generate a CA, and the last writer wins —
@@ -186,6 +189,17 @@ func (b *relayBackend) cleanup(_ context.Context) {
 		return
 	}
 	remotedb.StopProxyServerForNode(b.node)
+}
+
+// invalidate reloads the CA and hub certificate when another node changes them.
+func (b *relayBackend) invalidate(ctx context.Context, key string) {
+	if key != relayStorageCA || b.storage == nil {
+		return
+	}
+	if err := b.hydrateHubState(ctx, b.storage); err != nil {
+		b.Logger().Error("relay: reloading the CA after it changed on another node failed; the next unseal retries",
+			"err", err)
+	}
 }
 
 // --- Hydration --------------------------------------------------------------
